@@ -33,7 +33,7 @@ public class KaguneClient implements ClientModInitializer {
 
             while (toggleKey.wasPressed()) {
                 localActive = !localActive;
-                ClientPlayNetworking.send(new KaguneState.TogglePayload());
+                // ClientPlayNetworking.send(new KaguneState.TogglePayload());
             }
 
             if (localActive) {
