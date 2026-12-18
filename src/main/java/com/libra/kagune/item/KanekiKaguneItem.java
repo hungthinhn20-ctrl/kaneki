@@ -40,7 +40,7 @@ public class KanekiKaguneItem extends Item {
         // Lướt nhanh theo hướng nhìn
         Vec3d look = user.getRotationVector();
         user.addVelocity(look.x * 1.45, 0.25, look.z * 1.45);
-        user.velocityModified = true;
+       // user.velocityModified = true;;
 
         // Quét mục tiêu hình nón phía trước
         Box hitBox = user.getBoundingBox().expand(4.0).offset(look.multiply(2.2));
