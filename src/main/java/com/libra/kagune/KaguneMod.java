@@ -44,7 +44,7 @@ public class KaguneMod implements ModInitializer {
                    player.getEntityWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ENDER_DRAGON_GROWL, SoundCategory.PLAYERS, 0.5f, 1.8f);
                 } else {
                     player.sendMessage(Text.literal("§7Kagune đã thu hồi."), true);
-                    player.getWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.6f, 0.5f);
+                    player.getEntityWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.6f, 0.5f);
                 }
             });
         });
@@ -52,7 +52,7 @@ public class KaguneMod implements ModInitializer {
         // Buff thụ động mỗi giây khi đang bật Kagune
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             if (server.getTicks() % 20 != 0) return;
-            for (ServerPlayerEntity player : server.getPlayerList().getPlayerList()) {
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
                 if (KaguneState.isActive(player.getUuid())) {
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 40, 1, false, false, false));
                     player.addStatusEffect(new StatusEffectInstance(StatusEffects.JUMP_BOOST, 40, 0, false, false, false));
