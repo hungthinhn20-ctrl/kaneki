@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "kaneki_kagune",
+  "version": "${version}",
+  "name": "Kaneki Kagune (Tokyo Ghoul)",
+  "description": "Đuôi Kagune phong cách Kaneki cho Fabric 1.21.11.",
+  "authors": ["Libra"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.libra.kagune.KaguneMod"],
+    "client": ["com.libra.kagune.client.KaguneClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
