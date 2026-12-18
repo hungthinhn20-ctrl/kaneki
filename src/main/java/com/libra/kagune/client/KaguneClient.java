@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.option.KeyBinding.Category;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.util.math.Vec3d;
@@ -25,7 +26,7 @@ public class KaguneClient implements ClientModInitializer {
             "key.kaneki_kagune.toggle",
             InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_R,
-            "category.kaneki_kagune"
+           Category.MISC.
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -62,7 +63,7 @@ public class KaguneClient implements ClientModInitializer {
                     .add(back.multiply(0.35 + t * 1.65))
                     .add(side.multiply(sideOffsets[tail] * (0.4 + t * 1.35) + sway));
 
-                client.world.addParticle(RINKAKU_RED, true, true, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
+                // client.world.addParticle(RINKAKU_RED, true, true, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
             }
         }
     }
