@@ -57,12 +57,12 @@ public class KaguneClient implements ClientModInitializer {
             for (int seg = 1; seg <= 6; seg++) {
                 double t = seg / 6.0;
                 double sway = Math.sin(time + tail * 1.4 + t * 2.5) * 0.18;
-                Vec3d pos = player.getPos()
+                Vec3d pos = new Vec3d(player.getX(), player.getY(), player.getZ())
                     .add(0, heightOffsets[tail] + Math.sin(t * Math.PI) * 0.35, 0)
                     .add(back.multiply(0.35 + t * 1.65))
                     .add(side.multiply(sideOffsets[tail] * (0.4 + t * 1.35) + sway));
 
-                client.world.addParticle(RINKAKU_RED, pos.x, pos.y, pos.z, 0, 0, 0);
+                client.world.addParticle(RINKAKU_RED, true, true, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
             }
         }
     }
