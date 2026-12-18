@@ -26,7 +26,7 @@ public class KaguneClient implements ClientModInitializer {
             "key.kaneki_kagune.toggle",
             InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_R,
-           Category.MISC.
+           Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
