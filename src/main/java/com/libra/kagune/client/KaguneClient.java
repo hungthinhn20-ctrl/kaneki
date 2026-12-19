@@ -11,6 +11,7 @@ import net.minecraft.client.option.KeyBinding.Category;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
 public class KaguneClient implements ClientModInitializer {
@@ -33,7 +34,7 @@ public class KaguneClient implements ClientModInitializer {
             if (client.player == null || client.world == null) return;
 
             while (toggleKey.wasPressed()) {
-                localActive = !localActive;
+                localActive = !localActive;client.player.sendMessage(Text.literal("[Kagune] " + (localActive ? "ON" : "OFF")), false);
                 // ClientPlayNetworking.send(new KaguneState.TogglePayload());
             }
 
