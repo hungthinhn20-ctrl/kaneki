@@ -64,7 +64,7 @@ public class KaguneClient implements ClientModInitializer {
                     .add(back.multiply(0.35 + t * 1.65))
                     .add(side.multiply(sideOffsets[tail] * (0.4 + t * 1.35) + sway));
 
-                 client.world.addParticle(RINKAKU_RED, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
+                 client.particleManager.addParticle(RINKAKU_RED, pos.x, pos.y, pos.z, 0.0, 0.0, 0.0);
             }
         }
     }
